@@ -1,0 +1,227 @@
+import React from "react";
+import { motion } from "framer-motion";
+
+export default function Invitation() {
+  const guests = [
+    "Морозов Игорь",
+    "Морозова Наталья",
+    "Евлахова Наталья",
+    "Поясков Павел",
+    "Пояскова Надежда",
+    "Широков Евгений",
+    "Широкова Лидия",
+    "Богданов Дмитрий",
+    "Богданова Галина",
+    "Богданов Андрей",
+    "Богданова Ирина",
+    "Гончарук Дмитрий",
+    "Гончарук Анна",
+    "Савченко Андрей",
+    "Савченко Герли",
+    "Бублик Андрей",
+    "Бублик Ксюша",
+    "Кривцова Марина",
+  ];
+
+  const sections = [
+    { id: "intro", label: "Приветствие" },
+    { id: "details", label: "Дата и адрес" },
+    { id: "guests", label: "Гости" },
+    { id: "program", label: "Программа" },
+    { id: "contacts", label: "Контакты" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-black text-gray-100 antialiased relative scroll-smooth">
+      {/* Фоновое изображение */}
+      <div
+        className="absolute inset-0 -z-10 bg-cover bg-center blur-sm opacity-30"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')",
+        }}
+      />
+
+      {/* Навигация */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-md border-b border-gray-800">
+        <ul className="flex justify-center gap-6 py-3 text-sm md:text-base">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a
+                href={`#${s.id}`}
+                className="hover:text-purple-400 transition-colors"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Заголовок */}
+      <section
+        id="intro"
+        className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="px-8 py-6 border-2 border-purple-500/50 rounded-2xl shadow-[0_0_20px_rgba(168,85,247,0.6)]"
+        >
+          <h1 className="text-4xl md:text-6xl font-bold tracking-wide uppercase">
+            Дорогие родители!
+          </h1>
+          <p className="mt-6 text-xl md:text-2xl max-w-2xl">
+            приглашаем вас на праздник!
+          </p>
+        </motion.div>
+      </section>
+
+      {/* Дата и адрес */}
+      <section
+        id="details"
+        className="min-h-[70vh] flex items-center justify-center p-8"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center max-w-xl"
+        >
+          <p className="text-gray-400 text-lg">Дата</p>
+          <p className="text-2xl font-semibold">5 октября</p>
+
+          <p className="mt-4 text-gray-400 text-lg">Адрес</p>
+          <p className="text-2xl font-semibold">ул. 3 Лазерная 128</p>
+
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="mt-6 inline-block px-6 py-4 rounded-xl border border-gray-700 bg-black/40 shadow-lg"
+          >
+            <p className="text-sm text-gray-400">Этот день будет посвящен</p>
+            <p className="text-lg font-medium">переводу из подростков в молодёжь</p>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* Список гостей */}
+      <section
+        id="guests"
+        className="min-h-[70vh] p-8 flex flex-col items-center justify-center"
+      >
+        <motion.h2
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-3xl font-semibold"
+        >
+          Список самых родных гостей
+        </motion.h2>
+
+        <motion.ul
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          viewport={{ once: true }}
+          className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-lg"
+        >
+          {guests.map((g) => (
+            <li
+              key={g}
+              className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-black/30 transition"
+            >
+              <span className="w-2 h-2 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 inline-block" />
+              <span>{g}</span>
+            </li>
+          ))}
+        </motion.ul>
+      </section>
+
+      {/* Программа */}
+      <section
+        id="program"
+        className="min-h-[70vh] p-8 flex flex-col items-center justify-center"
+      >
+        <motion.h2
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-3xl font-semibold mb-8"
+        >
+          Программа дня
+        </motion.h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="bg-black/40 border border-gray-700 rounded-xl p-6 text-center"
+          >
+            <p className="text-gray-400">— 11:00 —</p>
+            <p className="text-xl font-medium mt-2">Первая часть</p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.6 }}
+            viewport={{ once: true }}
+            className="bg-black/40 border border-gray-700 rounded-xl p-6 text-center"
+          >
+            <p className="text-gray-400">— 18:00 —</p>
+            <p className="text-xl font-medium mt-2">Вторая часть</p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Контакты */}
+      <section
+        id="contacts"
+        className="min-h-[60vh] p-8 flex flex-col items-center justify-center text-center"
+      >
+        <motion.h2
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-3xl font-semibold"
+        >
+          Контакты
+        </motion.h2>
+
+        <p className="mt-4 text-lg text-gray-400">Свяжитесь по всем вопросам:</p>
+        <a
+          href="tel:+79094021340"
+          className="mt-2 block text-xl font-medium hover:underline"
+        >
+          Алексей +7 909 402 1340
+        </a>
+
+        <div className="mt-6 flex flex-col sm:flex-row gap-4">
+          <button
+            onClick={() => navigator.clipboard?.writeText("Алексей +7 909 402 1340")}
+            className="px-6 py-3 rounded-lg border border-gray-700 text-base hover:bg-black/30 transition"
+          >
+            Копировать контакт
+          </button>
+
+          <a
+            href={`https://maps.google.com/?q=ул.+3+Лазерная+128`}
+            target="_blank"
+            rel="noreferrer"
+            className="px-6 py-3 rounded-lg border border-gray-700 text-base hover:bg-black/30 transition"
+          >
+            Открыть в картах
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
